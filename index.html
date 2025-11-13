@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G. Dada Farsan & Rasoi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#4a0404', 
+                            red: '#800000',    
+                            gold: '#FFD700',   
+                            dark: '#121212',   
+                            card: '#1e1e1e'    
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Poppins"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #800000; border-radius: 3px; }
+        html { scroll-behavior: smooth; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        
+        /* Marquee */
+        .marquee-container { overflow: hidden; white-space: nowrap; position: relative; }
+        .marquee-content { display: inline-flex; animation: scroll 30s linear infinite; }
+        .marquee-item { flex-shrink: 0; width: 280px; margin-right: 16px; white-space: normal; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    </style>
+</head>
+<body class="bg-brand-dark text-gray-200 font-sans pb-24">
+
+    <!-- Header -->
+    <header id="main-header" class="sticky top-0 z-50 bg-brand-maroon shadow-lg border-b border-brand-gold/30 transition-all">
+        <div class="flex items-center justify-between px-4 py-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-brand-gold rounded-full flex items-center justify-center text-brand-maroon font-bold text-xl border-2 border-white">G</div>
+                <div>
+                    <h1 class="font-serif text-brand-gold text-lg leading-tight">G. Dada Farsan</h1>
+                    <p class="text-xs text-gray-300">& Rasoi</p>
+                </div>
+            </div>
+            <div class="relative cursor-pointer" onclick="openCart()">
+                <i class="fa-solid fa-cart-shopping text-brand-gold text-2xl"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+            </div>
+        </div>
+        <div id="category-nav" class="flex overflow-x-auto px-4 py-3 gap-3 no-scrollbar bg-brand-dark/50 backdrop-blur-sm border-b border-gray-800">
+            <!-- All Menu Button (सक्रिय स्थिति: Gold BG, Maroon Text) -->
+            <button onclick="scrollToTop()" class="bg-brand-gold text-brand-maroon shadow-lg font-bold whitespace-nowrap px-4 py-1.5 rounded-full text-sm transition border border-brand-gold/30">
+                All Menu
+            </button>
+            <!-- Others injected by JS -->
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="menu-container" class="px-4 py-6 space-y-8"></main>
+
+    <!-- Reviews Marquee -->
+    <section class="py-8 bg-brand-card border-t border-brand-gold/20 mb-4 overflow-hidden">
+        <h2 class="text-brand-gold font-serif text-xl mb-6 text-center">Customer Love</h2>
+        <div class="marquee-container">
+            <div id="marquee-track" class="marquee-content"></div>
+        </div>
+    </section>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 w-full bg-brand-maroon border-t border-brand-gold/30 z-50 pb-safe">
+        <div class="flex justify-around items-center py-3">
+            <a href="#" onclick="scrollToTop()" class="flex flex-col items-center text-brand-gold hover:text-white transition">
+                <i class="fa-solid fa-house text-xl"></i> <span class="text-[10px] mt-1">All Menu</span>
+            </a>
+            <a href="https://maps.app.goo.gl/rYtZ8RL9cyNxqygm7" target="_blank" class="flex flex-col items-center text-gray-400 hover:text-brand-gold transition">
+                <i class="fa-solid fa-location-dot text-xl"></i> <span class="text-[10px] mt-1">Find Us</span>
+            </a>
+            <a href="https://search.google.com/local/writereview?placeid=ChIJWbaI_yxM4DsRx0OlasqYFz8" target="_blank" class="flex flex-col items-center text-gray-400 hover:text-brand-gold transition">
+                <i class="fa-solid fa-star text-xl"></i> <span class="text-[10px] mt-1">Review</span>
+            </a>
+            <div onclick="openFeedback()" class="flex flex-col items-center text-gray-400 hover:text-brand-gold transition cursor-pointer">
+                <i class="fa-solid fa-comment-dots text-xl"></i> <span class="text-[10px] mt-1">Feedback</span>
+            </div>
+            <div onclick="openSupport()" class="flex flex-col items-center text-gray-400 hover:text-brand-gold transition cursor-pointer">
+                <i class="fa-solid fa-headset text-xl"></i> <span class="text-[10px] mt-1">Support</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MODALS -->
+
+    <!-- Weight Modal -->
+    <div id="weight-modal" class="fixed inset-0 z-[60] hidden flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="bg-brand-card w-full sm:w-96 rounded-t-2xl sm:rounded-2xl p-6 border-t-2 sm:border-2 border-brand-gold animate-slide-up max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-item-name" class="text-xl font-serif text-brand-gold pr-4">Item Name</h3>
+                <button onclick="closeModal('weight-modal')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            <div id="weight-options" class="space-y-3 mb-6"></div>
+            <button onclick="closeModal('weight-modal')" class="w-full bg-brand-gold text-brand-maroon font-bold py-3 rounded mt-2">Done / Close</button>
+        </div>
+    </div>
+
+    <!-- Variant Modal (Used for Combo Choices and Weight Variants) -->
+    <div id="variant-modal" class="fixed inset-0 z-[60] hidden flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="bg-brand-card w-full sm:w-96 rounded-t-2xl sm:rounded-2xl p-6 border-t-2 sm:border-2 border-brand-gold">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="variant-item-name" class="text-xl font-serif text-brand-gold">Select Type</h3>
+                <button onclick="closeModal('variant-modal')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            <div id="variant-options" class="space-y-3 mb-6"></div>
+        </div>
+    </div>
+
+    <!-- 2-STEP CART MODAL -->
+    <div id="cart-modal" class="fixed inset-0 z-[70] hidden flex justify-end bg-black/80 backdrop-blur-sm">
+        <div class="bg-brand-card w-full sm:w-[400px] h-full flex flex-col border-l border-brand-gold shadow-2xl transition-transform">
+            
+            <!-- Header -->
+            <div class="p-4 border-b border-gray-700 flex justify-between items-center bg-brand-maroon">
+                <h2 class="text-xl font-serif text-brand-gold flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping"></i> 
+                    <span id="cart-title">Your Cart</span>
+                </h2>
+                <button onclick="closeModal('cart-modal')" class="text-white hover:text-brand-gold"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+
+            <!-- STEP 1: ITEM LIST -->
+            <div id="cart-step-1" class="flex flex-col flex-1 h-full">
+                <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+                
+                <div class="p-4 bg-black/30 border-t border-gray-700">
+                    <div class="flex justify-between text-sm mb-1"><span>Item Total</span><span id="cart-total">₹0</span></div>
+                    <div class="flex justify-between text-lg font-bold text-brand-gold mt-2"><span>Grand Total</span><span id="cart-final-total">₹0</span></div>
+                </div>
+                
+                <div class="p-4 bg-brand-card border-t border-brand-gold/30">
+                    <button onclick="goToCheckout()" id="btn-proceed" class="w-full bg-brand-gold text-brand-maroon py-3 rounded font-bold flex items-center justify-center gap-2 hover:bg-yellow-500 transition">
+                        Proceed to Details <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: ORDER FORM (Hidden by default) -->
+            <div id="cart-step-2" class="hidden flex flex-col flex-1 h-full">
+                <div class="p-4 flex-1">
+                    <button onclick="backToCart()" class="text-gray-400 hover:text-white text-sm mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Items
+                    </button>
+                    
+                    <h3 class="text-brand-gold mb-4 text-lg font-bold border-b border-gray-700 pb-2">Delivery Details</h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Full Name *</label>
+                            <input type="text" id="order-name" placeholder="Enter your name" class="w-full bg-brand-dark border border-gray-700 rounded p-3 text-white focus:border-brand-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Mobile Number *</label>
+                            <input type="tel" id="order-phone" placeholder="Enter mobile number" class="w-full bg-brand-dark border border-gray-700 rounded p-3 text-white focus:border-brand-gold outline-none">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 block mb-1">Full Address *</label>
+                            <textarea id="order-address" placeholder="Building, Street, Area, City..." rows="3" class="w-full bg-brand-dark border border-gray-700 rounded p-3 text-white focus:border-brand-gold outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-3 bg-brand-dark/50 rounded border border-gray-800">
+                        <div class="flex justify-between text-sm text-gray-300">
+                            <span>Total to Pay:</span>
+                            <span id="checkout-total" class="font-bold text-brand-gold">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-brand-card border-t border-brand-gold/30">
+                    <button id="btn-place-order" onclick="placeOrder()" disabled class="w-full bg-gray-600 text-gray-300 py-3 rounded font-bold flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Confirm & WhatsApp
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Support Modal (UPDATED: Two Call buttons and two WhatsApp buttons) -->
+    <div id="support-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center bg-black/90 backdrop-blur-sm px-4">
+        <div class="bg-brand-card w-full max-w-sm rounded-2xl p-6 border border-brand-gold text-center relative">
+            <button onclick="closeModal('support-modal')" class="absolute top-3 right-4 text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+            <h3 class="text-2xl font-serif text-brand-gold mb-6">Customer Support</h3>
+            <div class="space-y-4">
+                <!-- Call Option 1 -->
+                <a href="tel:+919376665777" class="flex items-center justify-center gap-3 bg-gray-800 border border-gray-600 py-3 rounded-lg text-white"><i class="fa-solid fa-phone text-green-400"></i> Call: +91 93766 65777</a>
+                <!-- Call Option 2 -->
+                <a href="tel:+919408766429" class="flex items-center justify-center gap-3 bg-gray-800 border border-gray-600 py-3 rounded-lg text-white"><i class="fa-solid fa-phone text-green-400"></i> Call: +91 94087 66429</a>
+                
+                <!-- WhatsApp Button 1 -->
+                <a href="https://wa.me/919376665777" target="_blank" class="flex items-center justify-center gap-3 bg-green-600 py-3 rounded-lg text-white font-bold hover:bg-green-700 transition"><i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp: +91 93766 65777</a>
+                
+                <!-- WhatsApp Button 2 (For the second number) -->
+                <a href="https://wa.me/919408766429" target="_blank" class="flex items-center justify-center gap-3 bg-green-600 py-3 rounded-lg text-white font-bold hover:bg-green-700 transition"><i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp: +91 94087 66429</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="feedback-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center bg-black/90 backdrop-blur-sm px-4">
+        <div class="bg-brand-card w-full max-w-sm rounded-2xl p-6 border border-brand-gold relative">
+            <button onclick="closeModal('feedback-modal')" class="absolute top-3 right-4 text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+            <h3 class="text-xl font-serif text-brand-gold mb-4 text-center">Rate Us</h3>
+            <div class="space-y-3 mb-4">
+                <div class="flex justify-between"><span class="text-sm text-gray-300">Taste</span><div class="flex gap-1 text-xl text-gray-600" id="star-taste"><i class="fa-solid fa-star" onclick="setRating('taste', 1)"></i><i class="fa-solid fa-star" onclick="setRating('taste', 2)"></i><i class="fa-solid fa-star" onclick="setRating('taste', 3)"></i><i class="fa-solid fa-star" onclick="setRating('taste', 4)"></i><i class="fa-solid fa-star" onclick="setRating('taste', 5)"></i></div></div>
+                <div class="flex justify-between"><span class="text-sm text-gray-300">Price</span><div class="flex gap-1 text-xl text-gray-600" id="star-price"><i class="fa-solid fa-star" onclick="setRating('price', 1)"></i><i class="fa-solid fa-star" onclick="setRating('price', 2)"></i><i class="fa-solid fa-star" onclick="setRating('price', 3)"></i><i class="fa-solid fa-star" onclick="setRating('price', 4)"></i><i class="fa-solid fa-star" onclick="setRating('price', 5)"></i></div></div>
+                <div class="flex justify-between"><span class="text-sm text-gray-300">Service</span><div class="flex gap-1 text-xl text-gray-600" id="star-service"><i class="fa-solid fa-star" onclick="setRating('service', 1)"></i><i class="fa-solid fa-star" onclick="setRating('service', 2)"></i><i class="fa-solid fa-star" onclick="setRating('service', 3)"></i><i class="fa-solid fa-star" onclick="setRating('service', 4)"></i><i class="fa-solid fa-star" onclick="setRating('service', 5)"></i></div></div>
+            </div>
+            <!-- Name field remains, but is no longer mandatory for submit button to work -->
+            <input type="text" id="feedback-name" placeholder="Your Name (Optional)" class="w-full bg-brand-dark border border-gray-700 rounded p-3 mb-3 text-white outline-none">
+            <button id="btn-submit-feedback" onclick="submitFeedback()" disabled class="w-full bg-gray-600 text-gray-300 font-bold py-3 rounded">Submit</button>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-brand-gold text-brand-maroon px-6 py-3 rounded-full font-bold shadow-xl z-[100] hidden transition-all opacity-0 scale-90">Item Updated!</div>
+
+    <script>
+        // Data for Menu Items and Reviews
+        const menuData = [
+            // ... (Menu data remains the same)
+            {
+                category: "Combos & Thali",
+                items: [
+                    { name: "Gujarati Thali", desc: "2 Sabji, 4 Roti, Dal & Rice", type: "combo", price: 200 },
+                    { name: "Special Thali", desc: "Khichidi Kadhi, 2 Pcs Farsan, 1 Sweet, 1 Chass", type: "combo", price: 200 },
+                    // UPDATED: Combo items with choice now have type: "combo_choice" and variants
+                    { name: "Farali Aloo Bhaji Meal Combo", desc: "Sing Aloo Bhaji, 6 Puri, 1 Petish, 1 Vada, (Ladoo/Patra)", type: "combo_choice", price: 150, variants: ["Sing Ladoo", "Patra"] },
+                    { name: "Farali Sabudana Meal Combo", desc: "Sabudana Khichidi 200gm, 1 Petish, 1 Vada, (Ladoo/Patra) & Dahi", type: "combo_choice", price: 150, variants: ["Sing Ladoo", "Patra"] },
+                    { name: "Farali Mega Combo", desc: "Sing Aloo Bhaji, 6 Puri, Sabudana Khichidi, 2 Petish, 2 Vada, (Ladoo/Patra), Chutney", type: "combo_choice", price: 250, variants: ["Sing Ladoo", "Patra"] },
+                    { name: "Mini Meal - Sing Aloo", desc: "Sing Aloo Bhaji, 7 Puri", type: "combo", price: 100 },
+                    { name: "Mini Meal - Moriyo", desc: "Moriyo & Kadhi", type: "combo", price: 100 },
+                    { name: "Aloo Bhaji", desc: "6pcs Puri", type: "combo", price: 80 },
+                    { name: "Lasaniya Bataka", desc: "6Pcs Puri / 4 Roti Or Thepla", type: "combo", price: 100 },
+                    { name: "Undhiyu Meal", desc: "6pcs puri / 4 Roti", type: "combo", price: 130 },
+                ]
+            },
+            {
+                category: "Steam Items (Vaghareli)",
+                items: [
+                    { name: "Sada Khaman(J)", type: "weight", prices: { "250g": 30, "500g": 60, "1Kg": 120 } },
+                    { name: "Vagharela Khaman(J)", type: "weight", prices: { "250g": 60, "500g": 120, "1Kg": 240 } },
+                    { name: "Sev Khamani(J)", type: "weight", prices: { "250g": 60, "500g": 120, "1Kg": 240 } },
+                    { name: "Patudi (Khandvi)(J)", type: "weight", prices: { "250g": 60, "500g": 120, "1Kg": 240 } },
+                    { name: "Mariwala Idada(J)", type: "weight", prices: { "250g": 40, "500g": 80, "1Kg": 160 } },
+                    { name: "Sandwich Idada(J)", desc: "TriRangi Idada", type: "weight", prices: { "250g": 80, "500g": 160, "1Kg": 320 } },
+                    { name: "Dudhi Na Muthiya(J)", type: "weight", prices: { "250g": 80, "500g": 160, "1Kg": 320 } },
+                    { name: "Vagharelo Handvo(J)", type: "weight", prices: { "250g": 80, "500g": 160, "1Kg": 320 } },
+                    { name: "Vagharela Patra(J)", type: "weight", prices: { "250g": 80, "500g": 160, "1Kg": 320 } },
+                    { name: "Boil Patra (Roll)(J)", type: "weight", prices: { "250g": 70, "500g": 140, "1Kg": 280 } },
+                ]
+            },
+            {
+                category: "Fried Suarti Farsan",
+                items: [
+                    { name: "Kopra Lasan Pettish", t
